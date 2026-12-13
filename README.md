@@ -1,6 +1,10 @@
 # Mirtung Labs B2B & AI Intelligence MCP Server
 
+[![mirtung-b2b-intel-mcp MCP server - quality and maintenance score on Glama](https://glama.ai/mcp/servers/miltung/mirtung-b2b-intel-mcp/badges/score.svg)](https://glama.ai/mcp/servers/miltung/mirtung-b2b-intel-mcp)
+
 **5-in-1 Model Context Protocol (MCP) server** giving Claude Desktop, Cursor, Windsurf, and custom AI agents instant, structured access to **5 ultra-lightweight (256MB) B2B & AI data engines** powered by [Mirtung Labs on Apify](https://apify.com/mirtung).
+
+[![mirtung-b2b-intel-mcp MCP server - quality and maintenance score on Glama](https://glama.ai/mcp/servers/miltung/mirtung-b2b-intel-mcp/badges/card.svg)](https://glama.ai/mcp/servers/miltung/mirtung-b2b-intel-mcp)
 
 ---
 
