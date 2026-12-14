@@ -40,7 +40,7 @@ Add this to your `claude_desktop_config.json` or `.cursor/mcp.json`:
   "mcpServers": {
     "mirtung-b2b-intel": {
       "command": "npx",
-      "args": ["-y", "github:miltung/mirtung-b2b-intel-mcp"],
+      "args": ["-y", "mirtung-b2b-intel-mcp"],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
       }
