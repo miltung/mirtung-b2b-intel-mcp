@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mirtung-b2b-intel": {
+      "command": "npx",
+      "args": ["-y", "mirtung-b2b-intel-mcp"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
