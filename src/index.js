@@ -87,7 +87,7 @@ async function runApifyActor(actorSlug, input, { timeoutSecs = 120 } = {}) {
 
 const server = new McpServer({
     name: 'mirtung-b2b-intel-mcp',
-    version: '1.0.0',
+    version: '1.1.0',
 });
 
 // 1. Academic Research Papers (OpenAlex + arXiv + PubMed 3-in-1)
@@ -208,6 +208,29 @@ server.tool(
             .describe('Maximum Hacker News items to return (1–100, default 15).'),
     },
     async (args) => runApifyActor('mirtung~hacker-news-scraper-b2b-leads', args),
+);
+
+// 6. EU TED & UK Government Public Procurement Tenders
+server.tool(
+    'search_eu_uk_public_tenders',
+    'Search and monitor active European Union (TED v3) and UK Government (Contracts Finder OCDS) public procurement tenders with buyer names, contact emails, estimated values, CPV codes, submission deadlines, and direct official notice links. Use for public-sector B2B bid pipelines and government contract discovery. Do NOT use for US federal SAM.gov tenders. Read-only external call to Apify Actor mirtung/eu-uk-tenders-mcp-scanner (256MB, Pay-Per-Event).',
+    {
+        sources: z.array(z.enum(['EU_TED', 'UK_CONTRACTS_FINDER'])).default(['EU_TED', 'UK_CONTRACTS_FINDER'])
+            .describe("Procurement portals to query: 'EU_TED', 'UK_CONTRACTS_FINDER', or both."),
+        keywords: z.array(z.string()).optional()
+            .describe("Industry or scope keywords (e.g., ['cloud', 'cybersecurity', 'software'])."),
+        countries: z.array(z.string()).optional()
+            .describe("Optional 3-letter ISO country codes for EU TED (e.g., ['DEU', 'FRA', 'NLD'])."),
+        cpvCodes: z.array(z.string()).optional()
+            .describe("Optional CPV sector codes (e.g., ['72'] for IT/software services)."),
+        daysBack: z.number().int().min(1).max(90).default(7)
+            .describe('Lookback window in days (1–90, default 7).'),
+        onlyOpenTenders: z.boolean().default(true)
+            .describe('Set true to exclude already-awarded historical notices.'),
+        maxItems: z.number().int().min(1).max(100).default(20)
+            .describe('Maximum unified tenders to return (1–100, default 20).'),
+    },
+    async (args) => runApifyActor('mirtung~eu-uk-tenders-mcp-scanner', args),
 );
 
 async function main() {

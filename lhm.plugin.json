@@ -1,0 +1,316 @@
+{
+  "author": "Mirtung Labs",
+  "description": "5-in-1 MCP Server for B2B Intelligence, Finance (SEC EDGAR), Academic Papers (arXiv/PubMed/OpenAlex), Global Events (Eventbrite/Meetup), Chrome Web Store Developer Leads & Hacker News — powered by Mirtung Labs Apify Actors.",
+  "homepage": "https://glama.ai/mcp/servers/miltung/mirtung-b2b-intel-mcp",
+  "identifier": "miltung-mirtung-b2b-intel-mcp",
+  "name": "mirtung-b2b-intel-mcp",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "mcp",
+    "model-context-protocol",
+    "apify",
+    "sec-edgar",
+    "arxiv",
+    "pubmed",
+    "openalex",
+    "eventbrite",
+    "meetup",
+    "chrome-web-store",
+    "hacker-news",
+    "b2b-leads",
+    "rag"
+  ],
+  "tools": [
+    {
+      "name": "search_academic_papers",
+      "description": "Search and extract structured scholarly papers, abstracts, citation counts, DOIs, free PDF URLs, GitHub/Hugging Face code links, and RAG-ready Markdown across OpenAlex (250M+ works), arXiv, and PubMed. Use for AI/ML literature reviews, biomedical R&D, or Google Scholar-style citation lookups. Do NOT use for general web news or SEC filings. Read-only external call to Apify Actor mirtung/academic-research-papers-scraper (256MB, Pay-Per-Event).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "all_sources",
+              "openalex",
+              "arxiv",
+              "pubmed",
+              "doi_or_id_lookup"
+            ],
+            "default": "all_sources",
+            "description": "Database(s) to query: 'all_sources' (balanced 3-in-1), 'openalex' (citations), 'arxiv' (AI/CS preprints), 'pubmed' (biomedical), or 'doi_or_id_lookup'."
+          },
+          "query": {
+            "type": "string",
+            "default": "large language model agents",
+            "description": "Research topic or keywords (e.g., 'retrieval augmented generation', 'GLP-1 semaglutide')."
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "DOIs ('10.1038/s41586-021-03819-2'), arXiv IDs ('1706.03762'), or PubMed PMIDs ('34265844') for 'doi_or_id_lookup' mode."
+          },
+          "sortBy": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "newest",
+              "citations"
+            ],
+            "default": "relevance",
+            "description": "Result ordering: 'relevance', 'newest', or 'citations' (most cited first)."
+          },
+          "yearFrom": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2030,
+            "description": "Minimum publication year filter (e.g., 2024)."
+          },
+          "openAccessOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to return only Open Access papers with free PDFs."
+          },
+          "arxivCategory": {
+            "type": "string",
+            "description": "Optional arXiv category code (e.g., 'cs.AI', 'cs.CL', 'cs.LG', 'q-bio.BM')."
+          },
+          "authorFilter": {
+            "type": "string",
+            "description": "Optional author name filter (e.g., 'Yann LeCun')."
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10,
+            "description": "Maximum deduplicated papers to return (1–100, default 10)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_sec_edgar_filings",
+      "description": "Extract official US SEC EDGAR corporate filings including 10-K, 10-Q, 8-K, Form 4 insider trades, 13F-HR institutional holdings, and startup Form D private fundraises with direct SEC document URLs. Use for equity research, VC deal-flow scouting, or insider tracking. Do NOT use for non-US filings or stock price quotes. Read-only external call to Apify Actor mirtung/sec-edgar-filings-scraper (256MB, Pay-Per-Event).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "company_filings",
+              "full_text_search",
+              "startup_form_d",
+              "insider_and_13f"
+            ],
+            "default": "startup_form_d",
+            "description": "'company_filings' (by ticker/CIK), 'full_text_search' (keyword across filings), 'startup_form_d' (private startup raises), or 'insider_and_13f' (Form 4 & 13F-HR)."
+          },
+          "tickersOrCiks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "US stock tickers or CIKs (e.g., ['NVDA', 'AAPL']) for 'company_filings' or 'insider_and_13f'."
+          },
+          "query": {
+            "type": "string",
+            "description": "Search phrase or state/location filter (e.g., 'California', 'artificial intelligence') for 'full_text_search' or 'startup_form_d'."
+          },
+          "formTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional SEC form filter (e.g., ['10-K', '8-K'] or ['D', 'D/A'])."
+          },
+          "includeDocumentText": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to fetch clean plain-text excerpts of the SEC filing documents."
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 15,
+            "description": "Maximum filings to return (1–100, default 15)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_events_and_organizers",
+      "description": "Discover upcoming in-person and online events across Eventbrite and Meetup with dates, venues, cities, ticket pricing, Meetup RSVP counts, organizer names/URLs, and RAG-ready Markdown. Use for B2B event sponsorship leads, local tech/AI networking discovery, or weekly event digests. Do NOT use for flights or hotels. Read-only external call to Apify Actor mirtung/eventbrite-meetup-events-scraper (256MB, Pay-Per-Event).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "all_sources",
+              "eventbrite",
+              "meetup",
+              "direct_urls"
+            ],
+            "default": "all_sources",
+            "description": "'all_sources' (Eventbrite + Meetup 2-in-1), 'eventbrite', 'meetup', or 'direct_urls'."
+          },
+          "query": {
+            "type": "string",
+            "default": "ai",
+            "description": "Event topic or industry keyword (e.g., 'ai', 'startup networking', 'fintech', 'saas')."
+          },
+          "location": {
+            "type": "string",
+            "default": "New York",
+            "description": "City name (e.g., 'New York', 'San Francisco', 'London', 'Austin', 'Berlin', 'Singapore', 'Seoul') or 'Online'."
+          },
+          "eventUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Direct Eventbrite or Meetup event URLs when mode is 'direct_urls'."
+          },
+          "onlineOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to return only virtual/online events."
+          },
+          "freeOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to filter for free events."
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 15,
+            "description": "Maximum deduplicated events to return (1–100, default 15)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_chrome_extensions_leads",
+      "description": "Extract Chrome Web Store extensions with exact install counts, ratings, verified developer contact emails, websites, and Manifest V2/V3 security permissions. Use for Micro-PE extension acquisition scouting, SaaS competitor intelligence, B2B developer lead generation, or browser security audits. Do NOT use for mobile iOS/Android apps. Read-only external call to Apify Actor mirtung/chrome-web-store-scraper-leads (256MB, Pay-Per-Event).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "search",
+              "category",
+              "direct_urls"
+            ],
+            "default": "search",
+            "description": "'search' (keyword discovery), 'category' (top extensions in a category), or 'direct_urls' (exact URLs or 32-char IDs)."
+          },
+          "queries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Search keywords for 'search' mode (e.g., ['ai scraper', 'email finder', 'crm'])."
+          },
+          "category": {
+            "type": "string",
+            "description": "Category slug for 'category' mode (e.g., 'productivity/workflow', 'productivity/developer', 'lifestyle/shopping')."
+          },
+          "extensionUrlsOrIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Chrome Web Store URLs or 32-character extension IDs for 'direct_urls' mode."
+          },
+          "minUsers": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Minimum user/install count filter (e.g., 10000 for established extensions)."
+          },
+          "onlyWithDeveloperEmail": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to return only extensions that expose a verified public developer email."
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 15,
+            "description": "Maximum extensions to return (1–100, default 15)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_hacker_news_b2b_leads",
+      "description": "Extract Hacker News tech leads including 'Who is Hiring' remote/AI jobs (with parsed salaries and decoded recruiter emails), 'Show HN' startup launches, 'Ask HN' software buying-intent threads, and keyword discussions. Use for B2B SaaS outbound leads, tech recruiting, or developer sentiment tracking. Do NOT use for general mainstream news. Read-only external call to Apify Actor mirtung/hacker-news-scraper-b2b-leads (256MB, Pay-Per-Event).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "search",
+              "top_front_page",
+              "show_hn_launches",
+              "who_is_hiring",
+              "ask_hn_buying_intent"
+            ],
+            "default": "who_is_hiring",
+            "description": "'who_is_hiring' (monthly tech jobs with emails/salaries), 'show_hn_launches', 'ask_hn_buying_intent', 'top_front_page', or 'search'."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional filter keyword (e.g., 'remote AI', 'B2B SaaS', 'scraping')."
+          },
+          "hiringMonth": {
+            "type": "string",
+            "description": "Optional month for 'who_is_hiring' mode (e.g., 'December 2026' or '2026-12'). Defaults to latest."
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 15,
+            "description": "Maximum Hacker News items to return (1–100, default 15)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "version": "1.0.0"
+}
